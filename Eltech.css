@@ -41,6 +41,18 @@
     }
 }
 
+.pricing-title {
+    font-size: 2.8rem;
+    color: #111;
+    margin-bottom: 10px;
+}
+
+.pricing-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
 .logo {
   display: flex;
   align-items: center; /* Menyeseuaikan posisi vertikal agar sejajar di tengah */
@@ -91,7 +103,7 @@
 /* Hero Section */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.2fr;
   align-items: center;
   padding: 4rem 8%;
   background-color: #f8f9fa;
@@ -133,7 +145,7 @@
 
 .hero-image img {
   width: 100%;
-  max-width: 480px;
+  max-width: 720px;
   height: auto;
   border-radius: 8px;
   object-fit: cover;
@@ -141,42 +153,42 @@
 
 
 /* Containe utama Flexbox (Kiri & Kanan) */
+.pricing-section {
+    max-width: 1200px;      /* diperlebar agar muat kartu yang lebih besar */
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
 .pricing-container {
     display: flex;
     justify-content: center;
     gap: 30px;
-    flex-wrap: wrap; /* Menyusun ke bawah jika layar HP */
-  }
-  .pricing-img {
+    flex-wrap: wrap;
+    margin: 0 auto;         /* sebelumnya salah ketik: margim */
+}
+
+.pricing-img {
     width: 100%;
-    height: auto; /* Tinggi gambar menyesuaikan skala lebar skrin secara nisbah */
-    max-height: 220px;
-    object-fit: cover; /* Gunakan 'contain' jika mahu keseluruhan gambar kelihatan tanpa sebarang potongan */
-  }
-/* Kartu Produk/Layanan */
+    height: 300px;          /* tinggi gambar, ubah sesuai selera */
+    object-fit: cover;
+    display: block;
+}
+
 .pricing-card {
     background: #ffffff;
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     overflow: hidden;
-    flex: 1 1 280px;
-    max-width: 360px;
+    flex: 0 1 450px;        /* lebar kartu diperbesar dari 280px */
+    max-width: 100%;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.pricing-card:hover {
+
+  }.pricing-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-}
-
-/* Gambar Building */
-.pricing-img {
-    width: 100%;
-    height: auto;
-
-    object-fit: cover;
 }
 
 /* Konten Dalam Kartu */
@@ -351,4 +363,143 @@
         gap: 1.5rem;
         text-align: center;
     }
+     .hero-image img {
+    max-width: 100%;     /* penuh selebar layar HP */
+  }
 }
+
+:root {
+  --navy: #0d233a;
+  --navy-soft: #1b3a5c;
+  --gold: #b8935a;
+  --bg: #f7f8fa;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --radius: 14px;
+  --shadow-soft: 0 10px 30px rgba(13, 35, 58, 0.08);
+  --shadow-hover: 0 18px 40px rgba(13, 35, 58, 0.14);
+}
+
+html { scroll-behavior: smooth; }
+
+* { font-family: 'Inter', 'Segoe UI', sans-serif; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, .logo span, .pricing-title, .contact-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(13, 35, 58, 0.08);
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-bottom: none;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--navy);
+  border-bottom: none;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
+  padding: 6rem 8%;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.hero-content .sub-heading {
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero-content p { color: var(--muted); font-size: 1.05rem; }
+
+.hero-image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ---------- Tombol ---------- */
+.btn-cta,
+.btn-pricing {
+  background: var(--navy);
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-cta:hover,
+.btn-pricing:hover {
+  background: var(--navy-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(13, 35, 58, 0.25);
+}
+
+/* ---------- Kartu ---------- */
+.pricing-card,
+.contact-card {
+  border: 1px solid rgba(13, 35, 58, 0.06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.pricing-card:hover,
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.price { color: var(--gold); font-size: 1.3rem; }
+.pricing-content h2 { color: var(--navy); }
+.features li::before { color: var(--gold); }
+
+.pricing-img { transition: transform 0.6s ease; }
+.pricing-card:hover .pricing-img { transform: scale(1.05); }
+
+.pricing-section,
+.contact-section { padding: 80px 20px; }
+
+.pricing-subtitle,
+.contact-subtitle { color: var(--muted); }
