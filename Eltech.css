@@ -503,3 +503,55 @@ h1, h2, .logo span, .pricing-title, .contact-title {
 
 .pricing-subtitle,
 .contact-subtitle { color: var(--muted); }
+
+
+/* ---------- Banner Free Pengecekan ---------- */
+.free-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 28px 16px;
+  background: linear-gradient(90deg, #0d233a, #1b3a5c);
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.free-badge {
+  background: #b8935a;
+  color: #fff;
+  font-weight: 750;
+  font-size: 3.2rem;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.free-banner a {
+  color: #e6c98f;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+.free-banner a:hover {
+  border-bottom-color: #e6c98f;
+}
+
+@media (max-width: 768px) {
+  .free-banner {
+    font-size: 0.9rem;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+}
+
+.hero {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
